@@ -1,0 +1,31 @@
+/* UI */
+
+export const UI_SET_SEARCH_QUERY = "UI_SET_SEARCH_QUERY";
+export const UI_SET_SELECTED_REPO = "UI_SET_SELECTED_REPO";
+export const UI_SET_REFRESHING = "UI_SET_REFRESHING";
+
+/* GitHub Search */
+
+export const GITHUB_SEARCH_REQUEST = "GITHUB_SEARCH_REQUEST";
+export const GITHUB_SEARCH_SUCCESS = "GITHUB_SEARCH_SUCCESS";
+export const GITHUB_SEARCH_FAILURE = "GITHUB_SEARCH_FAILURE";
+
+/* GitHub Repo Detail */
+
+export const GITHUB_REPO_REQUEST = "GITHUB_REPO_REQUEST";
+export const GITHUB_REPO_SUCCESS = "GITHUB_REPO_SUCCESS";
+export const GITHUB_REPO_FAILURE = "GITHUB_REPO_FAILURE";
+
+/* Hacker News */
+
+export const HN_TOP_REQUEST = "HN_TOP_REQUEST";
+export const HN_TOP_SUCCESS = "HN_TOP_SUCCESS";
+export const HN_TOP_FAILURE = "HN_TOP_FAILURE";
+
+/* Meta */
+
+export const META_SET_LAST_FETCHED_AT = "META_SET_LAST_FETCHED_AT";
+
+/* Cache */
+
+export const CACHE_META_SET = "CACHE_META_SET";
