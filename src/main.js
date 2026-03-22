@@ -1,43 +1,45 @@
-import { searchRepositories, fetchRepository } from "./services/githubApi.js";
-import { fetchTopStories } from "./services/hackerNewsApi.js";
+import { createStore } from "./state/store/createStore.js";
+import {
+  applyMiddleware,
+  thunkMiddleware,
+  effectsMiddleware,
+} from "./state/store/middleware.js";
 
-async function boot() {
-  try {
-    console.log("Searching GitHub repositories...");
-    const searchResult = await searchRepositories("vanilla javascript");
-    console.log("GitHub search result:", searchResult);
+import rootReducer from "./state/rootReducer.js";
+import initialState from "./state/initialState.js";
 
-    if (searchResult.items.length > 0) {
-      const firstRepo = searchResult.items[0];
-      const detail = await fetchRepository(
-        firstRepo.owner.login,
-        firstRepo.name,
-      );
-      console.log("GitHub repo detail:", detail);
-    }
+import { fetchGithubSearch, fetchHnTopStories } from "./state/actions.js";
 
-    console.log("Fetching Hacker News stories...");
-    const stories = await fetchTopStories();
-    console.log("Hacker News stories:", stories);
+import { createAppView } from "./ui/appView.js";
 
-    const app = document.getElementById("app");
-    app.innerHTML = `
-      <main style="padding: 24px; font-family: Arial, sans-serif;">
-        <h1>DevPulse Dashboard</h1>
-        <p>Service layer initialized successfully. Check the console for API results.</p>
-      </main>
-    `;
-  } catch (error) {
-    console.error("Boot failed:", error);
+/* ---------------- Store ---------------- */
 
-    const app = document.getElementById("app");
-    app.innerHTML = `
-      <main style="padding: 24px; font-family: Arial, sans-serif;">
-        <h1>DevPulse Dashboard</h1>
-        <p style="color: #b42318;">Failed to load initial API data. Check the console.</p>
-      </main>
-    `;
-  }
+const store = createStore(
+  rootReducer,
+  initialState,
+  applyMiddleware(thunkMiddleware, effectsMiddleware),
+);
+
+/* ---------------- App View ---------------- */
+
+const rootEl = document.getElementById("app");
+
+const app = createAppView({
+  store,
+  rootEl,
+});
+
+/* ---------------- Initial Load ---------------- */
+
+function init() {
+  const state = store.getState();
+
+  store.dispatch(fetchGithubSearch(state.ui.searchQuery));
+  store.dispatch(fetchHnTopStories());
 }
 
-boot();
+init();
+
+/* ---------------- Debug (optional) ---------------- */
+
+window.__APP_STORE__ = store;

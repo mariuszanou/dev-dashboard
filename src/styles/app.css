@@ -1,3 +1,96 @@
 #app {
   min-height: 100vh;
 }
+
+.app {
+  padding: 16px;
+}
+
+/* Layout */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 16px;
+}
+
+/* Grid areas */
+
+.search-bar {
+  grid-column: 1 / -1;
+}
+
+.repo-list {
+  grid-column: 1 / 2;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.repo-detail {
+  grid-column: 2 / 3;
+}
+
+.hn-block {
+  grid-column: 1 / -1;
+}
+
+/* Cards */
+
+.repo-card {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.repo-card:hover {
+  background: #f0f0f0;
+}
+
+/* Loading */
+
+.loading-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ccc;
+  border-top: 2px solid #111;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.error-block {
+  padding: 12px;
+  border: 1px solid #f5c2c7;
+  background: #f8d7da;
+  border-radius: 8px;
+}
+
+.error-retry-btn {
+  margin-top: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* Hacker News */
+
+.hn-item {
+  padding: 6px 0;
+}
