@@ -2,53 +2,135 @@
   min-height: 100vh;
 }
 
-.app {
-  padding: 16px;
-}
-
 /* Layout */
+
+.app {
+  padding: 20px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
 
 .dashboard {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr 1fr;
+  grid-template-rows: auto auto auto 1fr auto auto;
   gap: 16px;
 }
 
-/* Grid areas */
+/* Topbar */
+
+.dashboard__topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Stats */
+
+.stats-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+}
+
+/* Cards (base style) */
+
+.repo-list,
+.repo-detail,
+.hn-block,
+.cache-status {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Stat cards */
+
+.stat-card {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.stat-card__label {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.stat-card__value {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+/* Search */
 
 .search-bar {
   grid-column: 1 / -1;
 }
 
-.repo-list {
-  grid-column: 1 / 2;
-  overflow-y: auto;
-  max-height: 400px;
+.search-bar input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
-.repo-detail {
-  grid-column: 2 / 3;
+/* Repo list */
+
+.repo-list {
+  max-height: 420px;
+  overflow-y: auto;
 }
+
+.repo-card {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.repo-card:hover {
+  background: #f3f4f6;
+}
+
+.repo-card.is-selected {
+  border-color: #111;
+  background: #eef2ff;
+}
+
+/* Repo detail */
+
+.repo-detail h3 {
+  margin-top: 0;
+}
+
+/* Hacker News */
 
 .hn-block {
   grid-column: 1 / -1;
 }
 
-/* Cards */
-
-.repo-card {
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  background: #fff;
-  cursor: pointer;
-  transition: 0.2s;
+.hn-item a {
+  text-decoration: none;
+  color: #111;
 }
 
-.repo-card:hover {
-  background: #f0f0f0;
+.hn-item a:hover {
+  text-decoration: underline;
+}
+
+/* Cache */
+
+.cache-status {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: #6b7280;
 }
 
 /* Loading */
@@ -77,20 +159,14 @@
 /* Error */
 
 .error-block {
-  padding: 12px;
-  border: 1px solid #f5c2c7;
-  background: #f8d7da;
+  border: 1px solid #fca5a5;
+  background: #fee2e2;
+  padding: 10px;
   border-radius: 8px;
 }
 
 .error-retry-btn {
-  margin-top: 8px;
+  margin-top: 6px;
   padding: 6px 10px;
   cursor: pointer;
-}
-
-/* Hacker News */
-
-.hn-item {
-  padding: 6px 0;
 }

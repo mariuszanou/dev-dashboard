@@ -13,6 +13,8 @@ import {
 import { createLoadingBlock } from "./loadingBlock.js";
 import { createErrorBlock } from "./errorBlock.js";
 
+import { selectSelectedRepoId } from "../../state/selectors/github.js";
+
 export function createRepoList({ state, dispatch }) {
   const container = document.createElement("div");
   container.className = "repo-list";
@@ -22,6 +24,7 @@ export function createRepoList({ state, dispatch }) {
 
     const status = selectSearchStatus(currentState);
     const error = selectSearchError(currentState);
+    const selectedId = selectSelectedRepoId(currentState);
 
     if (status === "loading") {
       container.appendChild(createLoadingBlock("Loading repositories..."));
@@ -42,14 +45,23 @@ export function createRepoList({ state, dispatch }) {
 
     const repos = selectSearchResults(currentState);
 
+    if (!repos.length) {
+      container.textContent = "No repositories found.";
+      return;
+    }
+
     repos.forEach((repo) => {
       const item = document.createElement("div");
       item.className = "repo-card";
 
+      if (repo.id === selectedId) {
+        item.classList.add("is-selected");
+      }
+
       item.innerHTML = `
-        <strong>${repo.fullName}</strong>
-        <div>⭐ ${repo.stars} • ${repo.language}</div>
-      `;
+      <strong>${repo.fullName}</strong>
+      <div>⭐ ${repo.stars} • ${repo.language}</div>
+    `;
 
       item.addEventListener("click", () => {
         dispatch(setSelectedRepo(repo.id));
