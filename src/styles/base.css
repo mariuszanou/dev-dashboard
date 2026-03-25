@@ -1,3 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap");
+
+/* ─── Design Tokens ───────────────────────────────────── */
+
+:root {
+  --bg: #0b0c0f;
+  --bg-2: #111318;
+  --bg-3: #161920;
+  --bg-hover: #1a1d26;
+  --border: #1e2130;
+  --border-hi: #2a2f42;
+  --accent: #e2ff5a;
+  --accent-dim: rgba(226, 255, 90, 0.1);
+  --accent-dim-2: rgba(226, 255, 90, 0.05);
+  --accent-glow: rgba(226, 255, 90, 0.15);
+  --text: #e8eaf0;
+  --text-mid: #8b93a8;
+  --text-muted: #484f64;
+  --red: #ff5f57;
+  --green: #34d399;
+  --font: "DM Mono", monospace;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --radius: 5px;
+  --radius-lg: 8px;
+}
+
+/* ─── Reset ───────────────────────────────────────────── */
+
 *,
 *::before,
 *::after {
@@ -5,12 +34,27 @@
 }
 
 html {
-  font-family: Arial, sans-serif;
-  line-height: 1.4;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
-  background: #f7f7f7;
-  color: #111;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
 }
